@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Putu Bagus Raditya | Fullstack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+        scroll-behavior: smooth;
+      }
+
+      .gradient-text {
+        background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .tech-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px -5px rgba(66, 153, 225, 0.4);
+      }
+
+      .pulse {
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(56, 189, 248, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen">
+    <!-- Navbar -->
+    <nav
+      class="fixed w-full bg-slate-900/80 backdrop-blur-lg z-50 px-6 py-4 border-b border-slate-700"
+    >
+      <div class="max-w-6xl mx-auto flex justify-between items-center">
+        <a href="#" class="text-2xl font-bold gradient-text">PUTU BAGUS R.</a>
+        <div class="hidden md:flex space-x-8">
+          <a href="#about" class="hover:text-blue-400 transition">About</a>
+          <a href="#experience" class="hover:text-blue-400 transition"
+            >Experience</a
+          >
+          <a href="#skills" class="hover:text-blue-400 transition">Skills</a>
+          <a href="#portfolio" class="hover:text-blue-400 transition"
+            >Portfolio</a
+          >
+          <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
+        </div>
+        <div class="md:hidden">
+          <button id="menu-btn" class="text-blue-400">
+            <i class="fas fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden absolute top-full left-0 right-0 bg-slate-900/95 px-6 py-4"
+      >
+        <div class="flex flex-col space-y-4">
+          <a href="#about" class="hover:text-blue-400 transition">About</a>
+          <a href="#experience" class="hover:text-blue-400 transition"
+            >Experience</a
+          >
+          <a href="#skills" class="hover:text-blue-400 transition">Skills</a>
+          <a href="#portfolio" class="hover:text-blue-400 transition"
+            >Portfolio</a
+          >
+          <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="pt-32 pb-20 px-6">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">
+            Hi, I'm <span class="gradient-text">Putu Bagus Raditya</span>
+          </h1>
+          <h2 class="text-2xl md:text-3xl font-semibold text-blue-400 mb-6">
+            Fullstack Developer
+          </h2>
+          <p class="text-slate-300 mb-8 max-w-lg">
+            Building web applications with modern technologies. Passionate about
+            creating efficient, scalable solutions with great user experiences.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a
+              href="#contact"
+              class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium transition-all transform hover:scale-105"
+            >
+              Contact Me
+            </a>
+            <!-- <a
+              href="#"
+              class="border border-blue-400 text-blue-400 hover:bg-blue-400/10 px-6 py-3 rounded-lg font-medium transition-all transform hover:scale-105"
+            >
+              Download CV
+            </a> -->
+          </div>
+        </div>
+        <div class="relative">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl opacity-20 blur-3xl"
+          ></div>
+          <div class="relative">
+            <img
+              src="WhatsApp Image 2025-03-19 at 21.59.04.jpeg"
+              alt="3D illustration of a developer working on a futuristic interface with code floating in the air"
+              class="rounded-2xl w-full max-w-md mx-auto border-2 border-blue-400/30"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-6 bg-slate-800/50">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold mb-12 text-center">
+          <span class="gradient-text">Work Experience</span>
+        </h2>
+
+        <div class="relative">
+          <!-- Timeline line -->
+          <div
+            class="hidden md:block absolute left-1/2 h-full w-1 bg-gradient-to-b from-blue-500 to-purple-600"
+          ></div>
+
+          <!-- Experience 1 -->
+          <div
+            class="mb-12 md:flex justify-between items-center w-full right-timeline"
+          >
+            <div class="order-1 md:w-5/12"></div>
+            <div class="order-1 md:w-5/12 px-4 py-4">
+              <div
+                class="p-6 bg-slate-800 rounded-xl border border-slate-700 shadow-lg transition-all hover:border-blue-400"
+              >
+                <div class="flex justify-between items-center mb-2">
+                  <h3 class="text-xl font-bold text-blue-400">
+                    Fullstack Developer
+                  </h3>
+                  <span class="text-sm text-slate-400">2023 - Presents</span>
+                </div>
+                <h4 class="text-lg font-semibold mb-2">Nolimit Indonesia</h4>
+                <div class="flex items-center text-slate-400 mb-3">
+                  <i class="fas fa-map-marker-alt mr-2"></i>
+                  <span>Product Division</span>
+                </div>
+                <p class="text-slate-300">
+                  Developed and maintained web applications using modern
+                  technologies. Collaborated with product team to implement
+                  features and improve user experience.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-6">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold mb-12 text-center">
+          <span class="gradient-text">Skills & Technologies</span>
+        </h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <!-- Tech Card 1 -->
+          <div
+            class="tech-card bg-slate-800 rounded-xl p-6 border border-slate-700 transition-all duration-300 hover:border-blue-400"
+          >
+            <div
+              class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-4"
+            >
+              <i class="fab fa-node-js text-blue-400 text-2xl"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-1">Node.js</h3>
+            <p class="text-slate-400 text-sm">Backend Development</p>
+          </div>
+
+          <!-- Tech Card 2 -->
+          <div
+            class="tech-card bg-slate-800 rounded-xl p-6 border border-slate-700 transition-all duration-300 hover:border-blue-400"
+          >
+            <div
+              class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-4"
+            >
+              <i class="fab fa-react text-blue-400 text-2xl"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-1">React</h3>
+            <p class="text-slate-400 text-sm">Frontend Development</p>
+          </div>
+
+          <!-- Tech Card 3 -->
+          <div
+            class="tech-card bg-slate-800 rounded-xl p-6 border border-slate-700 transition-all duration-300 hover:border-blue-400"
+          >
+            <div
+              class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-4"
+            >
+              <img src="nextjs.jpeg" alt="Next.js logo" class="w-6 h-6" />
+            </div>
+            <h3 class="font-bold text-lg mb-1">Next.js</h3>
+            <p class="text-slate-400 text-sm">Fullstack Framework</p>
+          </div>
+
+          <!-- Tech Card 4 -->
+          <div
+            class="tech-card bg-slate-800 rounded-xl p-6 border border-slate-700 transition-all duration-300 hover:border-blue-400"
+          >
+            <div
+              class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-4"
+            >
+              <img src="1646733543.webp" alt="Express logo" class="w-6 h-6" />
+            </div>
+            <h3 class="font-bold text-lg mb-1">Express</h3>
+            <p class="text-slate-400 text-sm">Backend Framework</p>
+          </div>
+
+          <!-- Tech Card 5 -->
+          <div
+            class="tech-card bg-slate-800 rounded-xl p-6 border border-slate-700 transition-all duration-300 hover:border-blue-400"
+          >
+            <div
+              class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-4"
+            >
+              <img src="images (1).png" alt="NestJS logo" class="w-6 h-6" />
+            </div>
+            <h3 class="font-bold text-lg mb-1">NestJS</h3>
+            <p class="text-slate-400 text-sm">Backend Framework</p>
+          </div>
+
+          <!-- Tech Card 6 -->
+          <div
+            class="tech-card bg-slate-800 rounded-xl p-6 border border-slate-700 transition-all duration-300 hover:border-blue-400"
+          >
+            <div
+              class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-4"
+            >
+              <i class="fas fa-database text-blue-400 text-2xl"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-1">SQL</h3>
+            <p class="text-slate-400 text-sm">Database</p>
+          </div>
+
+          <!-- Tech Card 7 -->
+          <div
+            class="tech-card bg-slate-800 rounded-xl p-6 border border-slate-700 transition-all duration-300 hover:border-blue-400"
+          >
+            <div
+              class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-4"
+            >
+              <img
+                src="Postgresql_elephant.svg.png"
+                alt="PostgreSQL logo"
+                class="w-6 h-6"
+              />
+            </div>
+            <h3 class="font-bold text-lg mb-1">PostgreSQL</h3>
+            <p class="text-slate-400 text-sm">Database</p>
+          </div>
+
+          <!-- Tech Card 8 -->
+          <div
+            class="tech-card bg-slate-800 rounded-xl p-6 border border-slate-700 transition-all duration-300 hover:border-blue-400"
+          >
+            <div
+              class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-4"
+            >
+              <img src="images (2).png" alt="Solidity logo" class="w-6 h-6" />
+            </div>
+            <h3 class="font-bold text-lg mb-1">Solidity</h3>
+            <p class="text-slate-400 text-sm">Blockchain</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="py-20 px-6 bg-slate-800/50">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold mb-12 text-center">
+          <span class="gradient-text">Education</span>
+        </h2>
+
+        <div
+          class="bg-slate-800 rounded-xl p-8 border border-slate-700 max-w-3xl mx-auto"
+        >
+          <div class="flex flex-col md:flex-row md:items-center">
+            <div class="md:w-1/3 mb-6 md:mb-0">
+              <img
+                src="19559e03-2b2f-41b5-b0d1-2d4606d7225e.jpg"
+                alt="Universitas Lampung campus building with modern architecture"
+                class="rounded-lg w-full"
+              />
+            </div>
+            <div class="md:w-2/3 md:pl-8">
+              <h3 class="text-2xl font-bold mb-2 text-blue-400">
+                Univercity of Lampung
+              </h3>
+              <h4 class="text-lg font-semibold mb-4">
+                Bachelor's Degree in Physics
+              </h4>
+              <p class="text-slate-300 mb-4">
+                Graduated with strong analytical and problem-solving skills
+                developed through the study of physics.
+              </p>
+              <div class="flex items-center text-slate-400">
+                <i class="fas fa-calendar-alt mr-2"></i>
+                <span>Graduated in 2023</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-slate-800 rounded-xl p-8 border border-slate-700 max-w-3xl mx-auto mt-10"
+        >
+          <div class="flex flex-col md:flex-row md:items-center">
+            <div class="md:w-1/3 mb-6 md:mb-0">
+              <img
+                src="images (2).jpeg"
+                alt="Universitas Lampung campus building with modern architecture"
+                class="rounded-lg w-full"
+              />
+            </div>
+            <div class="md:w-2/3 md:pl-8">
+              <h3 class="text-2xl font-bold mb-2 text-blue-400">Fazztrack</h3>
+              <h4 class="text-lg font-semibold mb-4">
+                Fullstack Developer Bootcamp
+              </h4>
+              <p class="text-slate-300 mb-4">
+                Graduated as a Fullstack Developer with expertise in both
+                front-end and back-end technologies.
+              </p>
+              <div class="flex items-center text-slate-400">
+                <i class="fas fa-calendar-alt mr-2"></i>
+                <span>Graduated in 2023</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 px-6">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold mb-12 text-center">
+          <span class="gradient-text">My Portfolio</span>
+        </h2>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Project 1 -->
+          <div
+            class="group relative overflow-hidden rounded-xl border border-slate-700 bg-slate-800 hover:border-blue-400 transition-all duration-300"
+          >
+            <div class="overflow-hidden">
+              <img
+                src="engage.nolimit.id_dashboard (7).png"
+                alt="Web application dashboard showing analytics and data visualization in dark mode"
+                class="w-full h-48 object-cover group-hover:scale-105 transition-all duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Influencer Management</h3>
+              <p class="text-slate-300 mb-4">
+                A web application for influencers to manage their social media
+                accounts and track their performance.
+              </p>
+              <div class="mb-4">
+                <span
+                  class="inline-block bg-blue-400/10 text-blue-400 text-xs px-2 py-1 rounded mr-2"
+                  >React TS</span
+                >
+                <span
+                  class="inline-block bg-purple-400/10 text-purple-400 text-xs px-2 py-1 rounded mr-2"
+                  >Node.js</span
+                >
+              </div>
+              <a
+                href="https://engage.nolimit.id/"
+                class="inline-flex items-center text-blue-400 hover:text-blue-300 transition"
+              >
+                View Project <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div
+            class="group relative overflow-hidden rounded-xl border border-slate-700 bg-slate-800 hover:border-blue-400 transition-all duration-300"
+          >
+            <div class="overflow-hidden">
+              <img
+                src="1720366458011.jpeg"
+                alt="Web application dashboard showing analytics and data visualization in dark mode"
+                class="w-full h-48 object-cover group-hover:scale-105 transition-all duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Jurnal of Store</h3>
+              <p class="text-slate-300 mb-4">
+                Full-stack web application for managing products and obtaining
+                transaction history and turnover data in the form of journals
+              </p>
+              <div class="mb-4">
+                <span
+                  class="inline-block bg-blue-400/10 text-blue-400 text-xs px-2 py-1 rounded mr-2"
+                  >Next TS</span
+                >
+                <span
+                  class="inline-block bg-green-400/10 text-green-400 text-xs px-2 py-1 rounded"
+                  >PostgreSQL</span
+                >
+              </div>
+              <a
+                href="https://github.com/putubagus13/store_booknote_frontend"
+                class="inline-flex items-center text-blue-400 hover:text-blue-300 transition"
+              >
+                View Project <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div
+            class="group relative overflow-hidden rounded-xl border border-slate-700 bg-slate-800 hover:border-blue-400 transition-all duration-300"
+          >
+            <div class="overflow-hidden">
+              <img
+                src="captivad.co_home.png"
+                alt="Web application dashboard showing analytics and data visualization in dark mode"
+                class="w-full h-48 object-cover group-hover:scale-105 transition-all duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Captivad</h3>
+              <p class="text-slate-300 mb-4">
+                Profile web and blog application for captivad, bulid with next
+                js fullstack
+              </p>
+              <div class="mb-4">
+                <span
+                  class="inline-block bg-blue-400/10 text-blue-400 text-xs px-2 py-1 rounded mr-2"
+                  >Next TS</span
+                >
+                <!-- <span
+                  class="inline-block bg-green-400/10 text-green-400 text-xs px-2 py-1 rounded"
+                  >PostgreSQL</span
+                > -->
+              </div>
+              <a
+                href="https://captivad.co/home"
+                class="inline-flex items-center text-blue-400 hover:text-blue-300 transition"
+              >
+                View Project <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 4 -->
+          <div
+            class="group relative overflow-hidden rounded-xl border border-slate-700 bg-slate-800 hover:border-blue-400 transition-all duration-300"
+          >
+            <div class="overflow-hidden">
+              <img
+                src="naseka.taila7c3a1.ts.net_admin_dashboard.png"
+                alt="Web application dashboard showing analytics and data visualization in dark mode"
+                class="w-full h-48 object-cover group-hover:scale-105 transition-all duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Event Management</h3>
+              <p class="text-slate-300 mb-4">
+                Dashboard application for event management and statistical data
+                from the event.
+              </p>
+              <div class="mb-4">
+                <span
+                  class="inline-block bg-blue-400/10 text-blue-400 text-xs px-2 py-1 rounded mr-2"
+                  >React TS</span
+                >
+                <!-- <span
+                  class="inline-block bg-green-400/10 text-green-400 text-xs px-2 py-1 rounded"
+                  >PostgreSQL</span
+                > -->
+              </div>
+              <a
+                href="https://github.com/putubagus13/fe-event-management-system"
+                class="inline-flex items-center text-blue-400 hover:text-blue-300 transition"
+              >
+                View Project <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 5 -->
+          <div
+            class="group relative overflow-hidden rounded-xl border border-slate-700 bg-slate-800 hover:border-blue-400 transition-all duration-300"
+          >
+            <div class="overflow-hidden">
+              <img
+                src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/247937c3-ffb7-462a-9b62-f8601fc4c393.png"
+                alt="Blockchain application interface showing smart contract interactions and transactions"
+                class="w-full h-48 object-cover group-hover:scale-105 transition-all duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">NFT Marketplace</h3>
+              <p class="text-slate-300 mb-4">
+                Blockchain-based NFT marketplace developed with Solidity and
+                React for digital asset trading.
+              </p>
+              <div class="mb-4">
+                <span
+                  class="inline-block bg-yellow-400/10 text-yellow-400 text-xs px-2 py-1 rounded mr-2"
+                  >Solidity</span
+                >
+                <span
+                  class="inline-block bg-blue-400/10 text-blue-400 text-xs px-2 py-1 rounded"
+                  >React</span
+                >
+              </div>
+              <a
+                href="#"
+                class="inline-flex items-center text-blue-400 hover:text-blue-300 transition"
+              >
+                View Project <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="text-center mt-12">
+          <a
+            href="#"
+            class="inline-flex items-center justify-center px-6 py-3 border border-blue-400 text-blue-400 rounded-lg hover:bg-blue-400/10 transition"
+          >
+            <i class="fas fa-eye mr-2"></i> View All Projects
+          </a>
+        </div> -->
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 bg-slate-800/50">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold mb-12 text-center">
+          <span class="gradient-text">Get In Touch</span>
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-12">
+          <div>
+            <h3 class="text-2xl font-semibold mb-6">Contact Information</h3>
+            <p class="text-slate-300 mb-8">
+              Feel free to reach out if you're looking for a developer, have a
+              question, or just want to connect.
+            </p>
+
+            <div class="space-y-6">
+              <div class="flex items-start">
+                <div class="bg-blue-500/10 p-3 rounded-lg mr-4">
+                  <i class="fas fa-envelope text-blue-400"></i>
+                </div>
+                <div>
+                  <h4 class="font-medium text-slate-300">Email</h4>
+                  <a
+                    href="mailto:ptbagusraditya@gmail.com"
+                    class="text-blue-400 hover:underline"
+                    >ptbagusraditya@gmail.com</a
+                  >
+                </div>
+              </div>
+
+              <div class="flex items-start">
+                <div class="bg-blue-500/10 p-3 rounded-lg mr-4">
+                  <i class="fab fa-linkedin-in text-blue-400"></i>
+                </div>
+                <div>
+                  <h4 class="font-medium text-slate-300">LinkedIn</h4>
+                  <a
+                    href="https://www.linkedin.com/in/putu-bagus-raditya/"
+                    target="_blank"
+                    class="text-blue-400 hover:underline"
+                    >linkedin.com/in/putubagusraditya</a
+                  >
+                </div>
+              </div>
+
+              <div class="flex items-start">
+                <div class="bg-blue-500/10 p-3 rounded-lg mr-4">
+                  <i class="fab fa-instagram text-blue-400"></i>
+                </div>
+                <div>
+                  <h4 class="font-medium text-slate-300">Instagram</h4>
+                  <a
+                    href="https://instagram.com/putu_bagusraditya"
+                    target="_blank"
+                    class="text-blue-400 hover:underline"
+                    >@putu_bagusraditya</a
+                  >
+                </div>
+              </div>
+
+              <!-- <div class="flex items-start">
+                <div class="bg-blue-500/10 p-3 rounded-lg mr-4">
+                  <i class="fas fa-download text-blue-400"></i>
+                </div>
+                <div>
+                  <h4 class="font-medium text-slate-300">Resume</h4>
+                  <a
+                    href="#"
+                    class="text-blue-400 hover:underline inline-flex items-center"
+                  >
+                    Download CV <i class="fas fa-file-pdf ml-1"></i>
+                  </a>
+                </div>
+              </div> -->
+            </div>
+          </div>
+
+          <!-- <div>
+            <form class="bg-slate-800 p-8 rounded-xl border border-slate-700">
+              <h3 class="text-2xl font-semibold mb-6">Send Me a Message</h3>
+
+              <div class="mb-6">
+                <label for="name" class="block text-slate-300 mb-2">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="Your name"
+                />
+              </div>
+
+              <div class="mb-6">
+                <label for="email" class="block text-slate-300 mb-2"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="your@email.com"
+                />
+              </div>
+
+              <div class="mb-6">
+                <label for="message" class="block text-slate-300 mb-2"
+                  >Message</label
+                >
+                <textarea
+                  id="message"
+                  rows="5"
+                  class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="Your message"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-3 px-6 rounded-lg transition-all transform hover:scale-[1.02]"
+              >
+                Send Message
+              </button>
+            </form>
+          </div> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-slate-700">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div class="mb-4 md:mb-0">
+            <p class="text-slate-400">
+              © 2025 Putu Bagus Raditya. All rights reserved.
+            </p>
+          </div>
+          <div class="flex space-x-6">
+            <a href="#" class="text-blue-400 hover:text-blue-300 transition">
+              <i class="fab fa-github text-xl"></i>
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              class="text-blue-400 hover:text-blue-300 transition"
+            >
+              <i class="fab fa-linkedin-in text-xl"></i>
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              class="text-blue-400 hover:text-blue-300 transition"
+            >
+              <i class="fab fa-instagram text-xl"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      document
+        .getElementById("menu-btn")
+        .addEventListener("click", function () {
+          const menu = document.getElementById("mobile-menu");
+          menu.classList.toggle("hidden");
+        });
+
+      // Add framer motion animations
+      document.addEventListener("DOMContentLoaded", function () {
+        // Animate elements when they come into view
+        const animateOnScroll = () => {
+          const elements = document.querySelectorAll(
+            ".tech-card, .portfolio-project"
+          );
+
+          elements.forEach((element) => {
+            const elementPosition = element.getBoundingClientRect().top;
+            const windowHeight = window.innerHeight;
+
+            if (elementPosition < windowHeight - 100) {
+              element.style.opacity = "1";
+              element.style.transform = "translateY(0)";
+            }
+          });
+        };
+
+        // Initialize elements with initial styles
+        const techCards = document.querySelectorAll(".tech-card");
+        techCards.forEach((card) => {
+          card.style.opacity = "0";
+          card.style.transform = "translateY(20px)";
+          card.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+        });
+
+        window.addEventListener("scroll", animateOnScroll);
+        animateOnScroll(); // Run once on load
+      });
+    </script>
+  </body>
+</html>
